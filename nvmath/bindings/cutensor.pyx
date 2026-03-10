@@ -27,6 +27,9 @@ _COMPUTE_DESC_TF32 = None
 _COMPUTE_DESC_3XTF32 = None
 _COMPUTE_DESC_32F = None
 _COMPUTE_DESC_64F = None
+_COMPUTE_DESC_9X16BF = None
+_COMPUTE_DESC_8XINT8 = None
+_COMPUTE_DESC_4X16F = None
 
 def _load_cutensor_compute_descriptors():
     global _COMPUTE_DESC_INIT
@@ -41,12 +44,16 @@ def _load_cutensor_compute_descriptors():
             else:
                 lib = ctypes.CDLL(lib_handle.abs_path)
             global _COMPUTE_DESC_16F, _COMPUTE_DESC_16BF, _COMPUTE_DESC_TF32, _COMPUTE_DESC_3XTF32, _COMPUTE_DESC_32F, _COMPUTE_DESC_64F
+            global _COMPUTE_DESC_9X16BF, _COMPUTE_DESC_8XINT8, _COMPUTE_DESC_4X16F
             _COMPUTE_DESC_16F = ctypes.c_void_p.in_dll(lib, "CUTENSOR_COMPUTE_DESC_16F").value
             _COMPUTE_DESC_16BF = ctypes.c_void_p.in_dll(lib, "CUTENSOR_COMPUTE_DESC_16BF").value
             _COMPUTE_DESC_TF32 = ctypes.c_void_p.in_dll(lib, "CUTENSOR_COMPUTE_DESC_TF32").value
             _COMPUTE_DESC_3XTF32 = ctypes.c_void_p.in_dll(lib, "CUTENSOR_COMPUTE_DESC_3XTF32").value
             _COMPUTE_DESC_32F = ctypes.c_void_p.in_dll(lib, "CUTENSOR_COMPUTE_DESC_32F").value
             _COMPUTE_DESC_64F = ctypes.c_void_p.in_dll(lib, "CUTENSOR_COMPUTE_DESC_64F").value
+            _COMPUTE_DESC_9X16BF = ctypes.c_void_p.in_dll(lib, "CUTENSOR_COMPUTE_DESC_9X16BF").value
+            _COMPUTE_DESC_8XINT8 = ctypes.c_void_p.in_dll(lib, "CUTENSOR_COMPUTE_DESC_8XINT8").value
+            _COMPUTE_DESC_4X16F = ctypes.c_void_p.in_dll(lib, "CUTENSOR_COMPUTE_DESC_4X16F").value
             _COMPUTE_DESC_INIT = True
         except:
             raise ImportError("Failed to load cutensor library")
@@ -84,6 +91,21 @@ class ComputeDesc:
     def COMPUTE_64F(cls):
         _load_cutensor_compute_descriptors()
         return _COMPUTE_DESC_64F
+
+    @classmethod
+    def COMPUTE_9X16BF(cls):
+        _load_cutensor_compute_descriptors()
+        return _COMPUTE_DESC_9X16BF
+
+    @classmethod
+    def COMPUTE_8XINT8(cls):
+        _load_cutensor_compute_descriptors()
+        return _COMPUTE_DESC_8XINT8
+
+    @classmethod
+    def COMPUTE_4X16F(cls):
+        _load_cutensor_compute_descriptors()
+        return _COMPUTE_DESC_4X16F
 
 
 ###############################################################################

@@ -36,10 +36,18 @@ def _maybe_initialize_compute_type_map():
                         ComputeDesc.COMPUTE_3XTF32(),
                         ComputeDesc.COMPUTE_16F(),
                         ComputeDesc.COMPUTE_16BF(),
+                        ComputeDesc.COMPUTE_9X16BF(),
+                        ComputeDesc.COMPUTE_4X16F(),
                     },
-                    "complex64": {ComputeDesc.COMPUTE_32F(), ComputeDesc.COMPUTE_TF32(), ComputeDesc.COMPUTE_3XTF32()},
-                    "complex128": {ComputeDesc.COMPUTE_32F(), ComputeDesc.COMPUTE_64F()},
-                    "float64": {ComputeDesc.COMPUTE_64F(), ComputeDesc.COMPUTE_32F()},
+                    "complex64": {
+                        ComputeDesc.COMPUTE_32F(),
+                        ComputeDesc.COMPUTE_TF32(),
+                        ComputeDesc.COMPUTE_3XTF32(),
+                        ComputeDesc.COMPUTE_9X16BF(),
+                        ComputeDesc.COMPUTE_4X16F(),
+                    },
+                    "complex128": {ComputeDesc.COMPUTE_32F(), ComputeDesc.COMPUTE_64F(), ComputeDesc.COMPUTE_8XINT8()},
+                    "float64": {ComputeDesc.COMPUTE_64F(), ComputeDesc.COMPUTE_32F(), ComputeDesc.COMPUTE_8XINT8()},
                 }
     return
 
